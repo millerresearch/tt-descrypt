@@ -67,7 +67,6 @@ async def test(dut):
 	# request encryption
 	await transaction(dut, (1<<KEY), key)
 	await transaction(dut, (1<<BLOCK) | (1<<ENCRYPT), plaintext)
-	await ClockCycles(dut.clk, 20)
 	result = await transaction(dut, 0, 0)
 	assert result == ciphertext
 	# reverse and check
@@ -78,7 +77,6 @@ async def test(dut):
 	# request decryption
 	await transaction(dut, 1<<KEY, key)
 	await transaction(dut, (1<<BLOCK) | (1<<DECRYPT), ciphertext)
-	await ClockCycles(dut.clk, 20)
 	result = await transaction(dut, 0, 0)
 	assert result == plaintext
 	# reverse and check

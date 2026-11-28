@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2026 Richard Miller
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+`default_nettype none
+
 module spides (
 	input clk, rst,
 	input SCLK, SS, MOSI,

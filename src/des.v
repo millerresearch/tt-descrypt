@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2026 Richard Miller
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+`default_nettype none
+
 // Data Encryption Standard - encrypt/decrypt one block
 
 // verilator lint_off ASCRANGE
@@ -25,7 +32,7 @@ module des (
 	reg running;
 	reg decrypting;
 
-	always @(posedge clk)
+	always @(posedge clk or posedge rst)
 	if (rst) begin
 		cryptbuf <= 0;
 		keybuf <= 0;

@@ -20,9 +20,7 @@ module spisub #(parameter WIDTH=16) (
 	assign MISO = shiftreg[WIDTH];
 	assign mosidata = shiftreg[WIDTH-1:0];
 	reg [LOGWIDTH-1:0] bitcount;
-	// avoid verilator WIDTHEXPAND warning
-	wire [31:0] width_minus_1_int = WIDTH - 1;
-	wire [LOGWIDTH-1:0] width_minus_1 = width_minus_1_int[LOGWIDTH-1:0];
+	localparam [LOGWIDTH-1:0] MAXBITCOUNT = WIDTH - 1;
 
 	// synchronise SCLK, SS, MOSI to fabric clk
 	wire sclk_sync, ss_sync, mosi_sync;
@@ -50,7 +48,7 @@ module spisub #(parameter WIDTH=16) (
 			mosivalid <= 0;
 			shiftreg[0] <= mosi_sync;
 			if (~ss_sync && sclk_rising) begin
-				if (bitcount != width_minus_1) begin
+				if (bitcount != MAXBITCOUNT) begin
 					bitcount <= bitcount + 1;
 				end else begin
 					bitcount <= 0;

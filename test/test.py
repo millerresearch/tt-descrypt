@@ -11,10 +11,10 @@ if "NOASSERT" in os.environ:
 	ASSERT = False
 
 sclk_period = 60 # ns
-KEY = 0
-BLOCK = 1
-ENCRYPT = 2
-DECRYPT = 3
+KEY = 1<<0
+BLOCK = 1<<1
+ENCRYPT = 1<<2
+DECRYPT = 1<<3
 
 async def transaction(dut, cmd, data):
 	SS = dut.uio_in[0]
@@ -65,22 +65,22 @@ async def test(dut):
 	ciphertext = 0x690F5B0D9A26939B
 
 	# request encryption
-	await transaction(dut, (1<<KEY), key)
-	await transaction(dut, (1<<BLOCK) | (1<<ENCRYPT), plaintext)
+	await transaction(dut, KEY, key)
+	await transaction(dut, BLOCK | ENCRYPT, plaintext)
 	result = await transaction(dut, 0, 0)
 	assert result == ciphertext
 	# reverse and check
-	await transaction(dut, (1<<DECRYPT), 0)
+	await transaction(dut, DECRYPT, 0)
 	result = await transaction(dut, 0, 0)
 	assert result == plaintext
 
 	# request decryption
-	await transaction(dut, 1<<KEY, key)
-	await transaction(dut, (1<<BLOCK) | (1<<DECRYPT), ciphertext)
+	await transaction(dut, KEY, key)
+	await transaction(dut, BLOCK | DECRYPT, ciphertext)
 	result = await transaction(dut, 0, 0)
 	assert result == plaintext
 	# reverse and check
-	await transaction(dut, (1<<ENCRYPT), 0)
+	await transaction(dut, ENCRYPT, 0)
 	result = await transaction(dut, 0, 0)
 	assert result == ciphertext
 
@@ -90,14 +90,14 @@ async def test(dut):
 	plaintext = 0x0102030405060708
 	ciphertext = 0x361A24BBAC74EF0B
 
-	await transaction(dut, (1<<BLOCK), plaintext)
-	await transaction(dut, (1<<KEY) | (1<<ENCRYPT), key1)
-	await transaction(dut, (1<<KEY) | (1<<DECRYPT), key2)
-	await transaction(dut, (1<<KEY) | (1<<ENCRYPT), key1)
+	await transaction(dut, BLOCK, plaintext)
+	await transaction(dut, KEY | ENCRYPT, key1)
+	await transaction(dut, KEY | DECRYPT, key2)
+	await transaction(dut, KEY | ENCRYPT, key1)
 	result = await transaction(dut, 0, 0)
 	assert result == ciphertext
-	await transaction(dut, (1<<KEY) | (1<<DECRYPT), key1)
-	await transaction(dut, (1<<KEY) | (1<<ENCRYPT), key2)
-	await transaction(dut, (1<<KEY) | (1<<DECRYPT), key1)
+	await transaction(dut, KEY | DECRYPT, key1)
+	await transaction(dut, KEY | ENCRYPT, key2)
+	await transaction(dut, KEY | DECRYPT, key1)
 	result = await transaction(dut, 0, 0)
 	assert result == plaintext

@@ -16,11 +16,13 @@ module spisub #(parameter WIDTH=16) (
 );
 
 	localparam LOGWIDTH = $clog2(WIDTH);
+	// avoid verilator warnings
+	localparam [31:0] WIDTH_INT = WIDTH;
+	localparam [LOGWIDTH-1:0] MAXBITCOUNT = WIDTH_INT[LOGWIDTH-1:0] - 1'b1;
 	reg [WIDTH:0] shiftreg;
 	assign MISO = shiftreg[WIDTH];
 	assign mosidata = shiftreg[WIDTH-1:0];
 	reg [LOGWIDTH-1:0] bitcount;
-	localparam [LOGWIDTH-1:0] MAXBITCOUNT = WIDTH - 1;
 
 	// synchronise SCLK, SS, MOSI to fabric clk
 	wire sclk_sync, ss_sync, mosi_sync;
@@ -49,7 +51,7 @@ module spisub #(parameter WIDTH=16) (
 			shiftreg[0] <= mosi_sync;
 			if (~ss_sync && sclk_rising) begin
 				if (bitcount != MAXBITCOUNT) begin
-					bitcount <= bitcount + 1;
+					bitcount <= bitcount + 1'b1;
 				end else begin
 					bitcount <= 0;
 					mosivalid <= 1;

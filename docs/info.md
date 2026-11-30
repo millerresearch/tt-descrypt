@@ -25,15 +25,15 @@ Command byte definitions:
 
 | Bit | Name | Meaning |
 | --- | --- | --- |
-| `0x01` | KEY | Data is a 64-bit key |
+| `0x01` | KEY | Data is a 64-bit padded key |
 | `0x02` | BLOCK | Data is a 64-bit plaintext or ciphertext block |
 | `0x04` | ENCRYPT | Encryption request |
 | `0x08` | DECRYPT | Decryption request |
 
-Thus encryption of a block takes at least three SPI transactions:
+Thus encryption of a block can be done in three SPI transactions:
 
-1. Send `(KEY, key value)`
-2. Send `(DATA|ENCRYPT, plaintext block)`
+1. Send `(KEY, key)`
+2. Send `(DATA|ENCRYPT, plaintext)`
 3. Send `(0, 0)` and receive ciphertext block
 
 Triple DES (3DES or TDES) is an extension of DES with a 112-bit key, using one half of the key for each of three sequential DES operations, making it (theoretically) much more resistant to brute force attacks. A 3DES encryption of one block can be done in five SPI transactions, as follows:
@@ -46,4 +46,4 @@ Triple DES (3DES or TDES) is an extension of DES with a 112-bit key, using one h
 
 ## External hardware
 
-Connect to any client processor which has a SPI master interface (_eg_ an Arduino or Raspberry Pi). Or use the Micropython implementation on the Tiny Tapeout dev board (see the [`cocotb` test](../test/test.py) as a pattern).
+Connect to any client processor which has a SPI master interface (_eg_ an Arduino or Raspberry Pi). Or use the Micropython implementation on the Tiny Tapeout dev board to connect to the `uio[3:0]` pins directly (see the [`cocotb` test](../test/test.py) as a pattern).

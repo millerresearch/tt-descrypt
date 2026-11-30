@@ -74,7 +74,6 @@ module spisub #(parameter WIDTH=16) (
 
 endmodule
 
-(* keep_hierarchy *)
 module synchroniser (
 	input clk, rst,
 	input d,

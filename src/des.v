@@ -34,12 +34,12 @@ module des (
 
 	always @(posedge clk or posedge rst)
 	if (rst) begin
-		cryptbuf <= 64'h4445536372797074;
+		cryptbuf <= 0;
 		keybuf <= 0;
 		round <= 0;
 		decrypting <= 0;
 		running <= 0;
-		rdy <= 1;
+		rdy <= 0;
 	end else if (!running) begin
 		running <= req;
 		if (loadkey)

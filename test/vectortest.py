@@ -1,8 +1,6 @@
 # SPDX-FileCopyrightText: © 2026 Richard Miller
 # SPDX-License-Identifier: Apache-2.0
 
-# Test vectors for DES encryption / decryption - from NIST SP 500-20
-
 import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import ClockCycles, RisingEdge, FallingEdge, Timer
